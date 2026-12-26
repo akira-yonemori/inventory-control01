@@ -68,7 +68,7 @@ export function LoginForm({ nextPath, authError }: LoginFormProps) {
         setMessage(error.message);
         return;
       }
-      router.push(nextPath.startsWith("/") ? nextPath : "/");
+      router.push(/^\/(?![\/\\])/.test(nextPath) ? nextPath : "/");
       router.refresh();
     } finally {
       setLoading(false);
