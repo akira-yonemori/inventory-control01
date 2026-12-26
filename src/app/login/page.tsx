@@ -1,3 +1,4 @@
+import { safeNextPath } from "@/lib/safe-next";
 import { LoginForm } from "@/components/auth/LoginForm";
 
 type SearchParams = Promise<{
@@ -13,7 +14,7 @@ export default async function LoginPage({
 }) {
   const sp = await searchParams;
   const nextPath =
-    sp.next && sp.next.startsWith("/") ? sp.next : "/";
+    safeNextPath(sp.next);
 
   return (
     <main className="login-page relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-4 py-10 sm:px-6 sm:py-12">

@@ -1,5 +1,6 @@
 "use client";
 
+import { safeNextPath } from "@/lib/safe-next";
 import { LogoMark } from "@/components/brand/LogoMark";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
@@ -20,7 +21,7 @@ export function LoginForm({ nextPath, authError }: LoginFormProps) {
 
   const redirectTo = () => {
     const origin = window.location.origin;
-    const next = nextPath.startsWith("/") ? nextPath : "/";
+    const next = safeNextPath(nextPath);
     return `${origin}/auth/callback?next=${encodeURIComponent(next)}`;
   };
 
@@ -68,7 +69,7 @@ export function LoginForm({ nextPath, authError }: LoginFormProps) {
         setMessage(error.message);
         return;
       }
-      router.push(/^\/(?![\/\\])/.test(nextPath) ? nextPath : "/");
+      router.push(safeNextPath(nextPath));
       router.refresh();
     } finally {
       setLoading(false);

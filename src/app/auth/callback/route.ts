@@ -1,3 +1,4 @@
+import { safeNextPath } from "@/lib/safe-next";
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
@@ -34,7 +35,7 @@ export async function GET(request: Request) {
 
     const { error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) {
-      const safeNext = next.startsWith("/") ? next : "/";
+      const safeNext = safeNextPath(next);
       return NextResponse.redirect(`${origin}${safeNext}`);
     }
   }
