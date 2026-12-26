@@ -1,7 +1,7 @@
 "use client";
 
 import { updateProfileRoleAction } from "@/app/actions/admin";
-import type { AppRole } from "@/lib/admin-roles";
+import { isAppRole, type AppRole } from "@/lib/admin-roles";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 
@@ -99,7 +99,7 @@ export function AdminUsersClient({
                     <select
                       aria-label={`${p.id} のロール`}
                       className="w-full max-w-[10rem] rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2 py-1.5 text-sm dark:bg-[var(--surface-muted)]"
-                      value={p.role === "user" ? "user" : "admin"}
+                      value={isAppRole(p.role) ? p.role : "pending"}
                       disabled={pending}
                       onChange={(e) =>
                         onRoleChange(p.id, e.target.value as AppRole)
@@ -107,6 +107,7 @@ export function AdminUsersClient({
                     >
                       <option value="admin">admin</option>
                       <option value="user">user</option>
+                      <option value="pending">pending（承認待ち）</option>
                     </select>
                   ) : (
                     <span className="font-mono text-neutral-800 dark:text-neutral-200">

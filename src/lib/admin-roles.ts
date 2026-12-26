@@ -1,4 +1,4 @@
-const ROLES = ["admin", "user"] as const;
+const ROLES = ["admin", "user", "pending"] as const;
 
 export type AppRole = (typeof ROLES)[number];
 
